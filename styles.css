@@ -78,7 +78,9 @@ body{background:var(--black)}
 .footer-brand strong{display:block}
 .footer nav a{width:fit-content;transition:transform .25s ease;transform-origin:left center}
 .footer nav a:hover{transform:scale(1.06)}
+.reviews iframe{height:640px}
 @media(max-width:760px){
+ .reviews iframe{height:760px}
  .line-three{left:43%}
  .header nav{background:var(--petrol)}
  .service-window{margin-bottom:1.6rem}
