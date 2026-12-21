@@ -10,25 +10,21 @@ const projects = document.querySelector('.projects');
 const projectGrid = document.querySelector('.project-grid');
 if (projects && projectGrid) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let pendingReveal = false;
-  function revealProjects() {
-    pendingReveal = false;
-    const progress = reducedMotion.matches ? 1 :
-      Math.min(1, Math.max(0, (innerHeight - projects.getBoundingClientRect().top) / (innerHeight * .45)));
-    const eased = 1 - Math.pow(1 - progress, 3);
-    projectGrid.style.setProperty('--rise', `${(1 - eased) * 65}px`);
-    projectGrid.style.setProperty('--reveal', String(eased));
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    projectGrid.classList.add('awaiting-reveal');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      projectGrid.classList.remove('awaiting-reveal');
+      observer.disconnect();
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    observer.observe(projects);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        projectGrid.classList.remove('awaiting-reveal');
+        observer.disconnect();
+      }
+    });
   }
-  function scheduleReveal() {
-    if (!pendingReveal) {
-      pendingReveal = true;
-      requestAnimationFrame(revealProjects);
-    }
-  }
-  addEventListener('scroll', scheduleReveal, { passive: true });
-  addEventListener('resize', scheduleReveal);
-  reducedMotion.addEventListener('change', scheduleReveal);
-  revealProjects();
 }
 menu?.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';

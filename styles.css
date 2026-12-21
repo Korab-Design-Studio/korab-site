@@ -81,7 +81,8 @@ body{background:var(--black)}
 .reviews{padding:1vh 0 0}
 .reviews iframe{height:500px}
 .about{padding:2vh 0 7vh}
-.project-grid{transform:translateY(var(--rise,0px));opacity:var(--reveal,1)}
+.project-grid{transform:translateY(0);opacity:1;transition:transform 1.15s cubic-bezier(.18,.75,.25,1),opacity 1.15s ease}
+.project-grid.awaiting-reveal{transform:translateY(min(220px,28vh));opacity:.25;transition:none}
 @media(max-width:760px){
  .reviews iframe{height:650px}
  .line-three{left:43%}
@@ -90,7 +91,7 @@ body{background:var(--black)}
  .radar{width:min(75vw,30svh)}
 }
 @media(prefers-reduced-motion:reduce){
- .project-grid{transform:none!important;opacity:1!important}
+ .project-grid,.project-grid.awaiting-reveal{transform:none!important;opacity:1!important}
  .hero-art img{filter:none}
  .service-window{overflow:visible}
  .service-panel,.service-panel:first-child{position:static;transform:none!important;opacity:1!important}
