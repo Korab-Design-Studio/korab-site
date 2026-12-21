@@ -6,6 +6,49 @@ function updateHeader() {
 }
 addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
+const heroArt = document.querySelector('.hero-art');
+if (heroArt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const baseLogo = heroArt.querySelector('img:not(.logo-ripple)');
+  const rippleLogo = heroArt.querySelector('.logo-ripple');
+  let points = [];
+  let animation = 0;
+  let lastPoint = null;
+  function drawRipples(now) {
+    points = points.filter(point => now - point.time < 850);
+    if (!points.length) {
+      baseLogo.style.removeProperty('--base-mask');
+      rippleLogo.style.removeProperty('--ripple-mask');
+      animation = 0;
+      return;
+    }
+    const baseMasks = [];
+    const rippleMasks = [];
+    points.forEach(point => {
+      const age = Math.max(0, (now - point.time) / 850);
+      const strength = Math.pow(1 - age, 1.4);
+      const radius = 35 + age * 75;
+      const at = `circle ${radius}px at ${point.x}px ${point.y}px`;
+      baseMasks.push(`radial-gradient(${at}, rgba(0,0,0,${1 - strength}) 0%, rgba(0,0,0,${1 - strength}) 25%, #000 100%)`);
+      rippleMasks.push(`radial-gradient(${at}, rgba(0,0,0,${strength}) 0%, rgba(0,0,0,${strength}) 25%, transparent 100%)`);
+    });
+    baseLogo.style.setProperty('--base-mask', baseMasks.join(','));
+    rippleLogo.style.setProperty('--ripple-mask', rippleMasks.join(','));
+    animation = requestAnimationFrame(drawRipples);
+  }
+  heroArt.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' && event.buttons === 0) return;
+    const bounds = baseLogo.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    if (x < 0 || y < 0 || x > bounds.width || y > bounds.height) return;
+    if (lastPoint && Math.hypot(x - lastPoint.x, y - lastPoint.y) < 9 && performance.now() - lastPoint.time < 100) return;
+    lastPoint = { x, y, time: performance.now() };
+    points.push(lastPoint);
+    if (points.length > 8) points.shift();
+    if (!animation) animation = requestAnimationFrame(drawRipples);
+  }, { passive: true });
+  heroArt.addEventListener('pointerleave', () => { lastPoint = null; });
+}
 const projects = document.querySelector('.projects');
 const projectGrid = document.querySelector('.project-grid');
 if (projects && projectGrid) {
