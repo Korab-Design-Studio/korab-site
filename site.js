@@ -10,18 +10,32 @@ const projects = document.querySelector('.projects');
 const projectGrid = document.querySelector('.project-grid');
 if (projects && projectGrid) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-    projectGrid.classList.add('awaiting-reveal');
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      projectGrid.classList.remove('awaiting-reveal');
-      observer.disconnect();
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
-    observer.observe(projects);
+  if (!reducedMotion.matches) {
+    let previousScroll = scrollY;
+    let revealed = false;
+    // A restored position below the banner should remain immediately visible.
+    if (projects.getBoundingClientRect().top > 0) {
+      projectGrid.classList.add('awaiting-reveal');
+    } else {
+      revealed = true;
+    }
+    function onProjectScroll() {
+      const currentScroll = scrollY;
+      const movingDown = currentScroll > previousScroll;
+      previousScroll = currentScroll;
+      if (revealed || !movingDown) return;
+      if (projects.getBoundingClientRect().top < innerHeight * .9) {
+        revealed = true;
+        projectGrid.classList.remove('awaiting-reveal');
+        removeEventListener('scroll', onProjectScroll);
+      }
+    }
+    if (!revealed) addEventListener('scroll', onProjectScroll, { passive: true });
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) {
+        revealed = true;
         projectGrid.classList.remove('awaiting-reveal');
-        observer.disconnect();
+        removeEventListener('scroll', onProjectScroll);
       }
     });
   }
