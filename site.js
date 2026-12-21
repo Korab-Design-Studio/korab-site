@@ -48,9 +48,56 @@ if (section) {
     windowEl.append(panel);
     return panel;
   });
-  const clamp = value => Math.min(1, Math.max(0, value));
+  let active = -1;
+  let width = sizes[0];
+  let positions = [0, -100, -100];
+  let opacity = [1, 0, 0];
+  let transition = null;
+  let frame = 0;
+  function paint() {
+    sonar.style.width = `${width}%`;
+    panels.forEach((panel, i) => {
+      panel.style.transform = `translateY(${positions[i]}%)`;
+      panel.style.opacity = String(opacity[i]);
+    });
+  }
+  function selectStage(index) {
+    if (index === active) return;
+    const initial = active === -1;
+    active = index;
+    labels.forEach((label, i) => {
+      label.classList.toggle('active', i === index);
+      label.classList.toggle('inactive', i < index);
+    });
+    panels.forEach((panel, i) => panel.setAttribute('aria-hidden', String(i !== index)));
+    cancelAnimationFrame(frame);
+    const targetPositions = panels.map((_, i) => i === index ? 0 : i < index ? 100 : -100);
+    const targetOpacity = panels.map((_, i) => Number(i === index));
+    if (initial) {
+      width = sizes[index];
+      positions = targetPositions;
+      opacity = targetOpacity;
+      paint();
+      return;
+    }
+    transition = {
+      start: performance.now(), width, positions: [...positions], opacity: [...opacity]
+    };
+    function animate(now) {
+      const t = Math.min(1, (now - transition.start) / 450);
+      const ease = t * t * t;
+      width = transition.width + (sizes[index] - transition.width) * ease;
+      positions = transition.positions.map((v, i) => v + (targetPositions[i] - v) * ease);
+      opacity = transition.opacity.map((v, i) => v + (targetOpacity[i] - v) * ease);
+      paint();
+      if (t < 1) frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  }
   function update() {
     if (motion.matches) {
+      cancelAnimationFrame(frame);
+      active = -1;
       panels.forEach(panel => { panel.style.transform = ''; panel.style.opacity = ''; panel.setAttribute('aria-hidden', 'false'); });
       sonar.style.width = '36%';
       sonar.style.transform = 'translate(-50%,-50%)';
@@ -61,24 +108,7 @@ if (section) {
     const distance = Math.max(1, section.offsetHeight - document.querySelector('.service-stage').offsetHeight);
     const progress = Math.min(3, Math.max(0, (headerHeight - rect.top) / distance * 3));
     const index = Math.min(2, Math.floor(progress));
-    const local = progress - index;
-    labels.forEach((label, i) => {
-      label.classList.toggle('active', i === index);
-      label.classList.toggle('inactive', i < index);
-    });
-    panels.forEach((panel, i) => {
-      // Each completed turn starts a downward transition. Cubic easing
-      // keeps the text slow at first and accelerates toward the lower edge.
-      const entering = i === 0 ? 1 : Math.pow(clamp((progress - i) / .18), 3);
-      const exiting = i === 2 ? 0 : Math.pow(clamp((progress - i - 1) / .18), 3);
-      const y = i > progress ? -100 : (entering - 1) * 100 + exiting * 100;
-      const visible = (i === index || (i === index - 1 && local < .18));
-      panel.style.transform = `translateY(${y}%)`;
-      panel.style.opacity = visible ? String(i === index ? entering : 1 - exiting) : '0';
-      panel.setAttribute('aria-hidden', String(i !== index));
-    });
-    const transition = index < 2 ? Math.max(0, (local - .88) / .12) : 0;
-    sonar.style.width = `${sizes[index] + ((sizes[index + 1] ?? sizes[index]) - sizes[index]) * transition}%`;
+    selectStage(index);
     sonar.style.transform = `translate(-50%,-50%) rotate(${progress * 360}deg)`;
   }
   let pending = false;
