@@ -18,6 +18,16 @@
   </header>
   <main>
     <section class="hero" aria-label="Apresentação da KORAB">
+      <svg class="filter-defs" aria-hidden="true" width="0" height="0">
+        <defs>
+          <filter id="ocean" x="-5%" y="-10%" width="110%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".009 .018" numOctaves="2" seed="4" result="water">
+              <animate attributeName="baseFrequency" values=".009 .018;.012 .021;.009 .018" dur="14s" repeatCount="indefinite"/>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="water" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+      </svg>
       <div class="hero-art">
         <img src="assets/logotipo-banner-homepage.png" alt="KORAB Design Studio" fetchpriority="high">
         <p class="hero-line line-one">Um estúdio de soluções<br>estratégicas &amp; criativas...</p>
@@ -41,25 +51,24 @@
           <span class="radar-label label-1">Design</span><span class="radar-label label-2">Marca</span><span class="radar-label label-3">Mercado</span>
         </div>
         <div class="service-copy" aria-live="off">
-          <p class="eyebrow" id="service-intro">Para expressar visualmente</p>
-          <div class="service-list" id="service-list"></div>
+          <div class="service-window" id="service-window"></div>
           <a class="button" href="contato/">Solicitar orçamento</a>
         </div>
       </div>
     </section>
     <section class="reviews inset" aria-label="Avaliações de clientes">
-      <iframe src="https://spectacular-moonbeam-7c6a57.netlify.app/korab-google-reviews.html" title="Avaliações da KORAB no Google" loading="lazy"></iframe>
+      <iframe src="https://spectacular-moonbeam-7c6a57.netlify.app/" title="Avaliações da KORAB no Google" loading="lazy"></iframe>
     </section>
     <section class="about inset">
-      <div><h2>Boas ideias não flutuam na superfície</h2><p>Inteligência de mercado e impacto visual para criar projetos que elevam o nível de profissionalismo e credibilidade das empresas.</p><a class="button" href="sobre/">Sobre a KORAB</a></div>
+      <div><h2>Boas ideias<br>não flutuam<br>na superfície</h2><p>Inteligência de mercado e impacto visual para criar projetos que elevam o nível de profissionalismo e credibilidade das empresas.</p><a class="button" href="sobre/">Sobre a KORAB</a></div>
       <div class="photo-placeholder" role="img" aria-label="Espaço reservado para foto institucional"></div>
     </section>
     <section class="clients" aria-label="Clientes da KORAB"><div id="client-rows"></div></section>
   </main>
   <footer class="footer">
-    <div><strong>KORAB DESIGN STUDIO</strong><p>Curitiba, Brasil</p></div>
+    <div class="footer-brand"><img src="assets/Logo-rodape.svg" alt="KORAB"><strong>KORAB DESIGN STUDIO</strong><p>CNPJ: 40.865.869/0001-13<br>Curitiba, Brasil</p></div>
     <nav aria-label="Navegação do rodapé"><a href="./">Início</a><a href="portfolio/">Portfólio</a><a href="servicos/">Serviços</a><a href="sobre/">Sobre</a><a href="contato/">Contato</a></nav>
-    <nav aria-label="Redes sociais"><a href="https://wa.me/5541991940253?text=Ol%C3%A1%21%20Vim%20atrav%C3%A9s%20do%20site%20da%20Korab.">WhatsApp</a><a href="https://www.instagram.com/korabdesign/">Instagram</a><a href="https://www.behance.net/brenogieseke1">Behance</a><a href="https://www.linkedin.com/in/brenogieseke/">LinkedIn</a></nav>
+    <nav aria-label="Redes sociais"><a target="_blank" rel="noopener noreferrer" href="https://wa.me/5541991940253?text=Ol%C3%A1%21%20Vim%20atrav%C3%A9s%20do%20site%20da%20Korab.">WhatsApp</a><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/korabdesign/">Instagram</a><a target="_blank" rel="noopener noreferrer" href="https://www.behance.net/brenogieseke1">Behance</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/brenogieseke/">LinkedIn</a></nav>
   </footer>
 </body>
 </html>

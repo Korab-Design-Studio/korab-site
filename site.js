@@ -1,5 +1,11 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
+const header = document.querySelector('.header');
+function updateHeader() {
+  header?.classList.toggle('scrolled', scrollY > 0);
+}
+addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
 menu?.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
   menu.setAttribute('aria-expanded', String(open));
@@ -20,48 +26,57 @@ const stages = [
 ];
 const section = document.querySelector('.services');
 if (section) {
-  const list = document.querySelector('#service-list');
-  const intro = document.querySelector('#service-intro');
+  const windowEl = document.querySelector('#service-window');
   const sonar = document.querySelector('.sonar');
   const labels = [...document.querySelectorAll('.radar-label')];
   const sizes = [36, 67, 98];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = -1;
-  function show(index) {
-    if (index === current) return;
-    current = index;
-    intro.textContent = stages[index].intro;
-    list.replaceChildren(...stages[index].services.map(service => {
+  const panels = stages.map(stage => {
+    const panel = document.createElement('div');
+    panel.className = 'service-panel';
+    const intro = document.createElement('p');
+    intro.className = 'eyebrow';
+    intro.textContent = stage.intro;
+    const list = document.createElement('div');
+    list.className = 'service-list';
+    stage.services.forEach(service => {
       const line = document.createElement('div');
       line.textContent = service;
-      return line;
-    }));
-    labels.forEach((label, i) => {
-      label.classList.toggle('active', i === index);
-      label.classList.toggle('inactive', i < index);
+      list.append(line);
     });
-  }
+    panel.append(intro, list);
+    windowEl.append(panel);
+    return panel;
+  });
+  const clamp = value => Math.min(1, Math.max(0, value));
   function update() {
     if (motion.matches) {
-      if (current !== 3) {
-        current = 3;
-        intro.textContent = 'Design · Marca · Mercado';
-        list.replaceChildren(...stages.map(stage => {
-          const group = document.createElement('p');
-          group.textContent = `${stage.name} — ${stage.services.join(' · ')}`;
-          return group;
-        }));
-      }
+      panels.forEach(panel => { panel.style.transform = ''; panel.style.opacity = ''; panel.setAttribute('aria-hidden', 'false'); });
       sonar.style.width = '36%';
       sonar.style.transform = 'translate(-50%,-50%)';
       return;
     }
     const rect = section.getBoundingClientRect();
+    const headerHeight = header?.offsetHeight || 0;
     const distance = Math.max(1, section.offsetHeight - document.querySelector('.service-stage').offsetHeight);
-    const progress = Math.min(3, Math.max(0, -rect.top / distance * 3));
+    const progress = Math.min(3, Math.max(0, (headerHeight - rect.top) / distance * 3));
     const index = Math.min(2, Math.floor(progress));
     const local = progress - index;
-    show(index);
+    labels.forEach((label, i) => {
+      label.classList.toggle('active', i === index);
+      label.classList.toggle('inactive', i < index);
+    });
+    panels.forEach((panel, i) => {
+      // Each completed turn starts a downward transition. Cubic easing
+      // keeps the text slow at first and accelerates toward the lower edge.
+      const entering = i === 0 ? 1 : Math.pow(clamp((progress - i) / .18), 3);
+      const exiting = i === 2 ? 0 : Math.pow(clamp((progress - i - 1) / .18), 3);
+      const y = i > progress ? -100 : (entering - 1) * 100 + exiting * 100;
+      const visible = (i === index || (i === index - 1 && local < .18));
+      panel.style.transform = `translateY(${y}%)`;
+      panel.style.opacity = visible ? String(i === index ? entering : 1 - exiting) : '0';
+      panel.setAttribute('aria-hidden', String(i !== index));
+    });
     const transition = index < 2 ? Math.max(0, (local - .88) / .12) : 0;
     sonar.style.width = `${sizes[index] + ((sizes[index + 1] ?? sizes[index]) - sizes[index]) * transition}%`;
     sonar.style.transform = `translate(-50%,-50%) rotate(${progress * 360}deg)`;
@@ -73,7 +88,7 @@ if (section) {
   }
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
-  motion.addEventListener('change', () => { current = -1; schedule(); });
+  motion.addEventListener('change', schedule);
   update();
 }
 

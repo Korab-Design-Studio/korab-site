@@ -50,3 +50,42 @@ p{margin:0 0 1rem}a{color:inherit;text-decoration:none}a:focus-visible,button:fo
  .about{grid-template-columns:1fr;gap:1.5rem}.clients{padding-bottom:6vh}.footer{grid-template-columns:1fr 1fr}.footer>div{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}.hero-line{opacity:1}.services{height:auto}.service-stage{position:static;height:auto;overflow:visible;padding:5vh var(--pad)}.clients{mask-image:none;overflow:auto}.client-track{animation:none}.client-row{overflow:auto}}
+
+/* The header stays in the document flow and remains visible while scrolling. */
+body{background:var(--black)}
+.header{position:sticky;top:0;background:var(--petrol);transition:color .2s;z-index:10}
+.header.scrolled nav,.header.scrolled .menu-toggle{color:var(--black)}
+.header.scrolled nav{background:var(--petrol)}
+.hero{min-height:calc(100vh - var(--header));min-height:calc(100svh - var(--header));display:grid;align-items:center;background:var(--petrol);padding:4vh var(--pad)}
+.hero-art{width:100%}
+.filter-defs{position:absolute;pointer-events:none}
+.hero-art img{filter:url(#ocean)}
+.line-three{left:46%}
+.projects{margin:0;padding:0 var(--pad) 7vh;background:linear-gradient(180deg,var(--petrol),var(--black) 90%)}
+.radar{container-type:inline-size}
+.radar-label{font-family:"adobe-jenson-pro",Georgia,serif;font-weight:400;font-style:italic;font-variation-settings:normal;font-size:5.2cqw;white-space:nowrap}
+.label-2{left:63%;top:35%;transform:translate(-50%,-50%)}
+.label-3{left:75%;top:23%;transform:translate(-50%,-50%)}
+.service-stage{top:var(--header);height:calc(100vh - var(--header));height:calc(100svh - var(--header))}
+.service-window{position:relative;overflow:hidden;margin-bottom:2.8rem}
+.service-panel{position:absolute;inset:0;will-change:transform;pointer-events:none}
+.service-panel:first-child{position:relative}
+.service-panel .service-list{min-height:5.4em}
+.service-panel .eyebrow{min-height:2.8em}
+.service-copy .button{position:relative}
+.footer{color:var(--black)}
+.footer-brand img{display:block;width:110px;height:auto;margin-bottom:1.3rem}
+.footer-brand strong{display:block}
+.footer nav a{width:fit-content;transition:transform .25s ease;transform-origin:left center}
+.footer nav a:hover{transform:scale(1.06)}
+@media(max-width:760px){
+ .line-three{left:43%}
+ .header nav{background:var(--petrol)}
+ .service-window{margin-bottom:1.6rem}
+ .radar{width:min(75vw,30svh)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art img{filter:none}
+ .service-window{overflow:visible}
+ .service-panel,.service-panel:first-child{position:static;transform:none!important;opacity:1!important}
+}
