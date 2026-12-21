@@ -78,15 +78,19 @@ body{background:var(--black)}
 .footer-brand strong{display:block}
 .footer nav a{width:fit-content;transition:transform .25s ease;transform-origin:left center}
 .footer nav a:hover{transform:scale(1.06)}
-.reviews iframe{height:640px}
+.reviews{padding:1vh 0 0}
+.reviews iframe{height:500px}
+.about{padding:2vh 0 7vh}
+.project-grid{transform:translateY(var(--rise,0px));opacity:var(--reveal,1)}
 @media(max-width:760px){
- .reviews iframe{height:760px}
+ .reviews iframe{height:650px}
  .line-three{left:43%}
  .header nav{background:var(--petrol)}
  .service-window{margin-bottom:1.6rem}
  .radar{width:min(75vw,30svh)}
 }
 @media(prefers-reduced-motion:reduce){
+ .project-grid{transform:none!important;opacity:1!important}
  .hero-art img{filter:none}
  .service-window{overflow:visible}
  .service-panel,.service-panel:first-child{position:static;transform:none!important;opacity:1!important}
