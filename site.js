@@ -51,6 +51,25 @@ if (heroArt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 const projects = document.querySelector('.projects');
 const projectGrid = document.querySelector('.project-grid');
+document.querySelectorAll('.project-link').forEach(link => {
+  const label = link.querySelector('span');
+  function followPointer(event) {
+    if (event.pointerType !== 'mouse' || !label) return;
+    const bounds = link.getBoundingClientRect();
+    const halfWidth = label.offsetWidth / 2;
+    const halfHeight = label.offsetHeight / 2;
+    const x = Math.max(halfWidth, Math.min(bounds.width - halfWidth, event.clientX - bounds.left));
+    const y = Math.max(halfHeight, Math.min(bounds.height - halfHeight, event.clientY - bounds.top));
+    link.style.setProperty('--cursor-x', `${x}px`);
+    link.style.setProperty('--cursor-y', `${y}px`);
+  }
+  link.addEventListener('pointerenter', followPointer);
+  link.addEventListener('pointermove', followPointer);
+  link.addEventListener('pointerleave', () => {
+    link.style.removeProperty('--cursor-x');
+    link.style.removeProperty('--cursor-y');
+  });
+});
 if (projects && projectGrid) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches) {
