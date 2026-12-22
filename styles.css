@@ -107,6 +107,7 @@ body{background:var(--black)}
 .home-header{transition:opacity .35s ease,transform .35s ease,background-color .35s ease,box-shadow .35s ease}
 .home-header:not(.scrolled){opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;background:transparent;transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
 .home-header.scrolled{visibility:visible;transform:translateY(0);opacity:1}
+.home-page{background:linear-gradient(to bottom,var(--petrol) 0 var(--header),var(--black) var(--header))}
 @media(max-width:760px){
  .reviews iframe{height:650px}
  .line-three{left:43%}
