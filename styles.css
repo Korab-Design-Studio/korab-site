@@ -103,6 +103,7 @@ body{background:var(--black)}
 .has-project-cursor .project-link span{opacity:0}
 .has-project-cursor .project-link:focus-visible span{opacity:1}
 .project-cursor-label{visibility:hidden;transition:none;z-index:2}
+.project-link span,.project-cursor-label{font-weight:400;font-variation-settings:"slnt" 0,"wdth" 100,"wght" 400}
 .project-cursor-label.visible{visibility:visible;opacity:1}
 .home-header{position:fixed;left:0;right:0;transition:opacity .35s ease,transform .35s ease,background-color .35s ease,box-shadow .35s ease}
 .home-page .hero{min-height:100vh;min-height:100svh;padding:4vh var(--pad)}
