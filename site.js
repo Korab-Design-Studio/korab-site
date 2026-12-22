@@ -17,7 +17,7 @@ if (heroArt) {
   const lines = [...heroArt.querySelectorAll('.hero-line')];
   if (!motion.matches && lines.length) {
     const characterDelay = 32;
-    const readingPause = 1000;
+    const readingPause = 600;
     let nextStart = 300;
     const blocks = lines.map(line => {
       const original = [...line.childNodes];
