@@ -63,21 +63,67 @@ if (projectGrid && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   cursorLabel.setAttribute('aria-hidden', 'true');
   projectGrid.append(cursorLabel);
   projectGrid.classList.add('has-project-cursor');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = null;
+  let target = null;
+  let frame = 0;
+  let lastTime = 0;
+  function paintCursor(point) {
+    cursorLabel.style.left = `${point.x}px`;
+    cursorLabel.style.top = `${point.y}px`;
+  }
+  function animateCursor(now) {
+    if (!target || !current) { frame = 0; return; }
+    const elapsed = Math.min(50, now - lastTime);
+    lastTime = now;
+    const follow = reducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 90);
+    current.x += (target.x - current.x) * follow;
+    current.y += (target.y - current.y) * follow;
+    // Keep the native pointer clear even when it moves quickly to the left.
+    const clearance = cursorLabel.offsetWidth / 2 + 12;
+    if (target.side === 'left') current.x = Math.min(current.x, target.pointerX - clearance);
+    else current.x = Math.max(current.x, target.pointerX + clearance);
+    paintCursor(current);
+    if (Math.hypot(target.x - current.x, target.y - current.y) > .2) {
+      frame = requestAnimationFrame(animateCursor);
+    } else {
+      current = { ...target };
+      paintCursor(current);
+      frame = 0;
+    }
+  }
   function followGridPointer(event) {
     if (event.pointerType !== 'mouse') return;
     const bounds = projectGrid.getBoundingClientRect();
     const halfWidth = cursorLabel.offsetWidth / 2;
     const halfHeight = cursorLabel.offsetHeight / 2;
-    const x = Math.max(halfWidth, Math.min(bounds.width - halfWidth, event.clientX - bounds.left));
+    const pointerX = event.clientX - bounds.left;
+    const gap = 18;
+    const side = pointerX >= halfWidth * 2 + gap ? 'left' : 'right';
+    const x = side === 'left' ? pointerX - gap - halfWidth : pointerX + gap + halfWidth;
     const y = Math.max(halfHeight, Math.min(bounds.height - halfHeight, event.clientY - bounds.top));
-    cursorLabel.style.left = `${x}px`;
-    cursorLabel.style.top = `${y}px`;
+    target = { x: Math.max(halfWidth, Math.min(bounds.width - halfWidth, x)), y, side, pointerX };
+    if (!current) {
+      current = { ...target };
+      paintCursor(current);
+    }
     cursorLabel.classList.add('visible');
+    if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(animateCursor);
+    }
+  }
+  function hideGridPointer() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    current = null;
+    target = null;
+    cursorLabel.classList.remove('visible');
   }
   projectGrid.addEventListener('pointerenter', followGridPointer);
   projectGrid.addEventListener('pointermove', followGridPointer);
-  projectGrid.addEventListener('pointerleave', () => cursorLabel.classList.remove('visible'));
-  projectGrid.addEventListener('pointercancel', () => cursorLabel.classList.remove('visible'));
+  projectGrid.addEventListener('pointerleave', hideGridPointer);
+  projectGrid.addEventListener('pointercancel', hideGridPointer);
 }
 if (projects && projectGrid) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
