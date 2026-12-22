@@ -82,7 +82,7 @@ body{background:var(--black)}
 .service-list a:focus-visible{outline:1px solid var(--text);outline-offset:4px}
 .service-destinations{padding:8vh 0}
 .service-destination{min-height:35vh;scroll-margin-top:calc(var(--header) + 2rem);padding:2rem 0;border-top:1px solid #4d4d4d}
-@keyframes radar-pulse{0%,70%,100%{opacity:1}78%{opacity:.62}86%{opacity:.9}92%{opacity:.75}}
+@keyframes radar-pulse{0%,100%{opacity:1}45%,55%{opacity:.62}}
 @media(prefers-reduced-motion:no-preference){.radar-idle .radar-label.active{animation:radar-pulse 5s ease-in-out infinite}}
 .service-copy .button{position:relative}
 .footer{color:var(--black)}
