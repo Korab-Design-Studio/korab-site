@@ -3,6 +3,11 @@ const nav = document.querySelector('#navigation');
 const header = document.querySelector('.header');
 function updateHeader() {
   header?.classList.toggle('scrolled', scrollY > 0);
+  if (scrollY <= 0 && header?.classList.contains('home-header') && nav?.classList.contains('open')) {
+    nav.classList.remove('open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Abrir menu');
+  }
 }
 addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
