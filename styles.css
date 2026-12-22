@@ -83,7 +83,7 @@ body{background:var(--black)}
 .service-destinations{padding:8vh 0}
 .service-destination{min-height:35vh;scroll-margin-top:calc(var(--header) + 2rem);padding:2rem 0;border-top:1px solid #4d4d4d}
 @keyframes radar-pulse{0%,70%,100%{opacity:1}78%{opacity:.62}86%{opacity:.9}92%{opacity:.75}}
-@media(prefers-reduced-motion:no-preference){.radar-idle .radar-label.active{animation:radar-pulse 2.8s ease-in-out infinite}}
+@media(prefers-reduced-motion:no-preference){.radar-idle .radar-label.active{animation:radar-pulse 5s ease-in-out infinite}}
 .service-copy .button{position:relative}
 .footer{color:var(--black)}
 .footer-brand img{display:block;width:110px;height:auto;margin-bottom:1.3rem}
