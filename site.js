@@ -56,25 +56,29 @@ if (heroArt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 const projects = document.querySelector('.projects');
 const projectGrid = document.querySelector('.project-grid');
-document.querySelectorAll('.project-link').forEach(link => {
-  const label = link.querySelector('span');
-  function followPointer(event) {
-    if (event.pointerType !== 'mouse' || !label) return;
-    const bounds = link.getBoundingClientRect();
-    const halfWidth = label.offsetWidth / 2;
-    const halfHeight = label.offsetHeight / 2;
+if (projectGrid && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cursorLabel = document.createElement('span');
+  cursorLabel.className = 'project-cursor-label';
+  cursorLabel.textContent = 'Ver projeto';
+  cursorLabel.setAttribute('aria-hidden', 'true');
+  projectGrid.append(cursorLabel);
+  projectGrid.classList.add('has-project-cursor');
+  function followGridPointer(event) {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = projectGrid.getBoundingClientRect();
+    const halfWidth = cursorLabel.offsetWidth / 2;
+    const halfHeight = cursorLabel.offsetHeight / 2;
     const x = Math.max(halfWidth, Math.min(bounds.width - halfWidth, event.clientX - bounds.left));
     const y = Math.max(halfHeight, Math.min(bounds.height - halfHeight, event.clientY - bounds.top));
-    link.style.setProperty('--cursor-x', `${x}px`);
-    link.style.setProperty('--cursor-y', `${y}px`);
+    cursorLabel.style.left = `${x}px`;
+    cursorLabel.style.top = `${y}px`;
+    cursorLabel.classList.add('visible');
   }
-  link.addEventListener('pointerenter', followPointer);
-  link.addEventListener('pointermove', followPointer);
-  link.addEventListener('pointerleave', () => {
-    link.style.removeProperty('--cursor-x');
-    link.style.removeProperty('--cursor-y');
-  });
-});
+  projectGrid.addEventListener('pointerenter', followGridPointer);
+  projectGrid.addEventListener('pointermove', followGridPointer);
+  projectGrid.addEventListener('pointerleave', () => cursorLabel.classList.remove('visible'));
+  projectGrid.addEventListener('pointercancel', () => cursorLabel.classList.remove('visible'));
+}
 if (projects && projectGrid) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!reducedMotion.matches) {
