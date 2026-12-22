@@ -11,9 +11,9 @@ p{margin:0 0 1rem}a{color:inherit;text-decoration:none}a:focus-visible,button:fo
 .menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:28px;cursor:pointer}
 .hero{padding:1vh var(--pad) 5vh}.hero-art{position:relative;max-width:1500px;margin:auto;display:flex;align-items:center}
 .hero-art img{display:block;width:100%;height:auto}
-.hero-line{position:absolute;font-size:clamp(10px,1.46vw,25px);line-height:1.13;letter-spacing:.015em;margin:0;opacity:0;animation:reveal .65s ease forwards}
-.line-one{top:14%;left:7%;animation-delay:.3s}.line-two{top:39%;left:57%;animation-delay:1.3s}.line-three{top:79%;left:52%;animation-delay:2.3s}
-@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero-line{position:absolute;font-size:clamp(10px,1.46vw,25px);line-height:1.13;letter-spacing:.015em;margin:0}
+.line-one{top:14%;left:7%}.line-two{top:39%;left:57%}.line-three{top:79%;left:52%}
+.type-source{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .inset{margin-left:var(--pad);margin-right:var(--pad)}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-grid figure{margin:0;overflow:hidden;aspect-ratio:4/3;background:#292929}

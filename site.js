@@ -12,6 +12,57 @@ function updateHeader() {
 addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 const heroArt = document.querySelector('.hero-art');
+if (heroArt) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const lines = [...heroArt.querySelectorAll('.hero-line')];
+  if (!motion.matches && lines.length) {
+    const blocks = lines.map((line, index) => {
+      const original = [...line.childNodes];
+      const source = document.createElement('span');
+      source.className = 'type-source';
+      const visible = document.createElement('span');
+      visible.setAttribute('aria-hidden', 'true');
+      const characters = [];
+      original.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const output = document.createTextNode('');
+          visible.append(output);
+          Array.from(node.textContent).forEach(character => characters.push({ output, character }));
+        } else {
+          visible.append(node.cloneNode(true));
+        }
+        source.append(node);
+      });
+      line.append(source, visible);
+      return { characters, start: 300 + index * 1700, count: 0 };
+    });
+    const startTime = performance.now();
+    let frame = 0;
+    function typeLines(now) {
+      let finished = true;
+      blocks.forEach(block => {
+        const count = Math.min(block.characters.length, Math.max(0, Math.floor((now - startTime - block.start) / 32)));
+        while (block.count < count) {
+          const { output, character } = block.characters[block.count++];
+          output.appendData(character);
+        }
+        if (block.count < block.characters.length) finished = false;
+      });
+      if (!finished) frame = requestAnimationFrame(typeLines);
+    }
+    motion.addEventListener('change', () => {
+      if (!motion.matches) return;
+      cancelAnimationFrame(frame);
+      blocks.forEach(block => {
+        while (block.count < block.characters.length) {
+          const { output, character } = block.characters[block.count++];
+          output.appendData(character);
+        }
+      });
+    });
+    frame = requestAnimationFrame(typeLines);
+  }
+}
 if (heroArt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const baseLogo = heroArt.querySelector('img:not(.logo-ripple)');
   const rippleLogo = heroArt.querySelector('.logo-ripple');
