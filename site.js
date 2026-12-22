@@ -16,7 +16,10 @@ if (heroArt) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const lines = [...heroArt.querySelectorAll('.hero-line')];
   if (!motion.matches && lines.length) {
-    const blocks = lines.map((line, index) => {
+    const characterDelay = 32;
+    const readingPause = 1000;
+    let nextStart = 300;
+    const blocks = lines.map(line => {
       const original = [...line.childNodes];
       const source = document.createElement('span');
       source.className = 'type-source';
@@ -34,14 +37,16 @@ if (heroArt) {
         source.append(node);
       });
       line.append(source, visible);
-      return { characters, start: 300 + index * 1700, count: 0 };
+      const start = nextStart;
+      nextStart += characters.length * characterDelay + readingPause;
+      return { characters, start, count: 0 };
     });
     const startTime = performance.now();
     let frame = 0;
     function typeLines(now) {
       let finished = true;
       blocks.forEach(block => {
-        const count = Math.min(block.characters.length, Math.max(0, Math.floor((now - startTime - block.start) / 32)));
+        const count = Math.min(block.characters.length, Math.max(0, Math.floor((now - startTime - block.start) / characterDelay)));
         while (block.count < count) {
           const { output, character } = block.characters[block.count++];
           output.appendData(character);
