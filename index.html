@@ -6,8 +6,8 @@
   <meta name="description" content="KORAB Design Studio une design, gestão de marca e mercadologia em Curitiba para criar marcas e produtos tangíveis e verdadeiros.">
   <title>KORAB Design Studio | Design, Marca e Mercado</title>
   <link rel="stylesheet" href="https://use.typekit.net/tgo1ymu.css">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="site.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="site.js?v=8" defer></script>
 </head>
 <body>
   <header class="header">
@@ -20,6 +20,12 @@
     <section class="hero" aria-label="Apresentação da KORAB">
       <svg class="filter-defs" aria-hidden="true" width="0" height="0">
         <defs>
+          <filter id="ocean-calm" x="-5%" y="-10%" width="110%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".008 .014" numOctaves="2" seed="4" result="water">
+              <animate attributeName="baseFrequency" values=".008 .014;.010 .017;.009 .015;.008 .014" dur="14s" repeatCount="indefinite"/>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="water" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
           <filter id="ocean" x="-5%" y="-10%" width="110%" height="120%">
             <feTurbulence type="fractalNoise" baseFrequency=".008 .014" numOctaves="2" seed="4" result="water">
               <animate attributeName="baseFrequency" values=".008 .014;.016 .025;.011 .019;.008 .014" dur="7s" repeatCount="indefinite"/>
