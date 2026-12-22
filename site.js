@@ -16,7 +16,7 @@ if (heroArt) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const lines = [...heroArt.querySelectorAll('.hero-line')];
   if (!motion.matches && lines.length) {
-    const characterDelay = 32;
+    const characterDelay = 26;
     const readingPause = 600;
     let nextStart = 300;
     const blocks = lines.map(line => {
