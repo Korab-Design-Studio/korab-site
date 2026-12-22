@@ -118,7 +118,12 @@ if (section) {
     list.className = 'service-list';
     stage.services.forEach(service => {
       const line = document.createElement('div');
-      line.textContent = service;
+      const link = document.createElement('a');
+      const slug = service.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-');
+      link.href = `servicos/#${slug}`;
+      link.textContent = service;
+      link.tabIndex = -1;
+      line.append(link);
       list.append(line);
     });
     panel.append(intro, list);
@@ -146,7 +151,10 @@ if (section) {
       label.classList.toggle('active', i === index);
       label.classList.toggle('inactive', i < index);
     });
-    panels.forEach((panel, i) => panel.setAttribute('aria-hidden', String(i !== index)));
+    panels.forEach((panel, i) => {
+      panel.setAttribute('aria-hidden', String(i !== index));
+      panel.querySelectorAll('a').forEach(link => { link.tabIndex = i === index ? 0 : -1; });
+    });
     cancelAnimationFrame(frame);
     const targetPositions = panels.map((_, i) => i === index ? 0 : i < index ? 100 : -100);
     const targetOpacity = panels.map((_, i) => Number(i === index));
@@ -175,7 +183,10 @@ if (section) {
     if (motion.matches) {
       cancelAnimationFrame(frame);
       active = -1;
-      panels.forEach(panel => { panel.style.transform = ''; panel.style.opacity = ''; panel.setAttribute('aria-hidden', 'false'); });
+      panels.forEach(panel => {
+        panel.style.transform = ''; panel.style.opacity = ''; panel.setAttribute('aria-hidden', 'false');
+        panel.querySelectorAll('a').forEach(link => { link.tabIndex = 0; });
+      });
       sonar.style.width = '36%';
       sonar.style.transform = 'translate(-50%,-50%)';
       return;
@@ -196,6 +207,15 @@ if (section) {
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   motion.addEventListener('change', schedule);
+  let idleTimer;
+  function resetRadarIdle() {
+    section.classList.remove('radar-idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => section.classList.add('radar-idle'), 1800);
+  }
+  ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(event =>
+    addEventListener(event, resetRadarIdle, { passive: true }));
+  resetRadarIdle();
   update();
 }
 
