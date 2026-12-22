@@ -67,7 +67,7 @@ if (projects && projectGrid) {
       const movingDown = currentScroll > previousScroll;
       previousScroll = currentScroll;
       if (revealed || !movingDown) return;
-      if (projects.getBoundingClientRect().top < innerHeight * .9) {
+      if (projects.getBoundingClientRect().top < innerHeight * .72) {
         revealed = true;
         projectGrid.classList.remove('awaiting-reveal');
         removeEventListener('scroll', onProjectScroll);
