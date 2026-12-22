@@ -211,7 +211,7 @@ if (section) {
   function resetRadarIdle() {
     section.classList.remove('radar-idle');
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => section.classList.add('radar-idle'), 1800);
+    idleTimer = setTimeout(() => section.classList.add('radar-idle'), 500);
   }
   ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(event =>
     addEventListener(event, resetRadarIdle, { passive: true }));

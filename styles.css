@@ -68,8 +68,8 @@ body{background:var(--black)}
 .projects{margin:0;padding:0 var(--pad) 7vh;background:linear-gradient(180deg,var(--petrol),var(--black) 90%)}
 .radar{container-type:inline-size}
 .radar-label{font-family:"adobe-jenson-pro",Georgia,serif;font-weight:400;font-style:italic;font-variation-settings:normal;font-size:5.2cqw;white-space:nowrap}
-.label-2{left:63%;top:35%;transform:translate(-50%,-50%)}
-.label-3{left:75%;top:23%;transform:translate(-50%,-50%)}
+.label-2{left:68%;top:32%;transform:translate(-50%,-50%)}
+.label-3{left:78.5%;top:21.5%;transform:translate(-50%,-50%)}
 .service-stage{top:var(--header);height:calc(100vh - var(--header));height:calc(100svh - var(--header))}
 .service-window{position:relative;overflow:hidden;margin-bottom:2.8rem}
 .service-panel{position:absolute;inset:0;will-change:transform;pointer-events:none}
