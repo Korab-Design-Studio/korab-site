@@ -78,11 +78,11 @@ body{background:var(--black)}
 .service-panel .eyebrow{min-height:2.8em}
 .service-panel[aria-hidden="false"]{pointer-events:auto}
 .service-list a{display:inline-block;transform-origin:left center;transition:transform .25s ease}
-@media(hover:hover){.service-list a:hover{transform:scale(1.035)}}
+@media(hover:hover){.service-list a:hover{transform:scale(1.015)}}
 .service-list a:focus-visible{outline:1px solid var(--text);outline-offset:4px}
 .service-destinations{padding:8vh 0}
 .service-destination{min-height:35vh;scroll-margin-top:calc(var(--header) + 2rem);padding:2rem 0;border-top:1px solid #4d4d4d}
-@keyframes radar-pulse{0%,100%{text-shadow:0 0 0 transparent;scale:1}50%{text-shadow:0 0 12px rgba(229,229,229,.55);scale:1.045}}
+@keyframes radar-pulse{0%,70%,100%{opacity:1}78%{opacity:.62}86%{opacity:.9}92%{opacity:.75}}
 @media(prefers-reduced-motion:no-preference){.radar-idle .radar-label.active{animation:radar-pulse 2.8s ease-in-out infinite}}
 .service-copy .button{position:relative}
 .footer{color:var(--black)}
