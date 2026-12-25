@@ -133,8 +133,8 @@ body{background:var(--black)}
 .dive-invite{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);border:0;background:none;color:var(--black);font:inherit;font-weight:400;font-variation-settings:"slnt" 0,"wdth" 100,"wght" 400;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;padding:.6em 1em;opacity:0;transition:opacity .5s ease}
 .dive-invite[hidden]{display:none}
 .dive-invite.ready{opacity:1}
-.dive-enabled .hero{transition:background-color 1s ease}
-.dive-enabled.is-diving .hero{background-color:var(--black)}
+.dive-enabled .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,var(--petrol) 0%,var(--petrol) 8%,var(--black) 100%);opacity:0;transition:opacity 1s ease}
+.dive-enabled.is-diving .hero::before{opacity:1}
 .is-diving .hero-art > img{visibility:hidden}
 .is-diving .hero-line,.is-diving .dive-invite{opacity:0;transition:opacity .25s ease}
 .is-diving .header-brand{opacity:0}
