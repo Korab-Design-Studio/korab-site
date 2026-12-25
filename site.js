@@ -2,8 +2,12 @@ const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
 const header = document.querySelector('.header');
 function updateHeader() {
-  header?.classList.toggle('scrolled', scrollY > 0);
-  if (scrollY <= 0 && header?.classList.contains('home-header') && nav?.classList.contains('open')) {
+  const homeHeader = header?.classList.contains('home-header');
+  const visible = homeHeader
+    ? document.body.classList.contains('is-diving') || document.body.classList.contains('has-dived')
+    : scrollY > 0;
+  header?.classList.toggle('scrolled', visible);
+  if (!visible && homeHeader && nav?.classList.contains('open')) {
     nav.classList.remove('open');
     menu?.setAttribute('aria-expanded', 'false');
     menu?.setAttribute('aria-label', 'Abrir menu');
@@ -54,6 +58,7 @@ if (heroArt) {
         if (block.count < block.characters.length) finished = false;
       });
       if (!finished) frame = requestAnimationFrame(typeLines);
+      else dispatchEvent(new Event('hero-typing-complete'));
     }
     motion.addEventListener('change', () => {
       if (!motion.matches) return;
@@ -64,6 +69,7 @@ if (heroArt) {
           output.appendData(character);
         }
       });
+      dispatchEvent(new Event('hero-typing-complete'));
     });
     frame = requestAnimationFrame(typeLines);
   }
@@ -181,37 +187,121 @@ if (projectGrid && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   projectGrid.addEventListener('pointerleave', hideGridPointer);
   projectGrid.addEventListener('pointercancel', hideGridPointer);
 }
-if (projects && projectGrid) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!reducedMotion.matches) {
-    let previousScroll = scrollY;
-    let revealed = false;
-    // A restored position below the banner should remain immediately visible.
-    if (projects.getBoundingClientRect().top > 0) {
-      projectGrid.classList.add('awaiting-reveal');
-    } else {
-      revealed = true;
-    }
-    function onProjectScroll() {
-      const currentScroll = scrollY;
-      const movingDown = currentScroll > previousScroll;
-      previousScroll = currentScroll;
-      if (revealed || !movingDown) return;
-      if (projects.getBoundingClientRect().top < innerHeight * .72) {
-        revealed = true;
-        projectGrid.classList.remove('awaiting-reveal');
-        removeEventListener('scroll', onProjectScroll);
-      }
-    }
-    if (!revealed) addEventListener('scroll', onProjectScroll, { passive: true });
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) {
-        revealed = true;
-        projectGrid.classList.remove('awaiting-reveal');
-        removeEventListener('scroll', onProjectScroll);
-      }
-    });
+const invite = document.querySelector('.dive-invite');
+const homeBrand = document.querySelector('.home-header .header-brand img');
+if (heroArt && projects && invite && homeBrand) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const body = document.body;
+  const logo = heroArt.querySelector('img:not(.logo-ripple)');
+  body.classList.add('dive-enabled');
+  let diving = false;
+  let dived = false;
+  let touchY = null;
+  function showInvite() {
+    invite.hidden = false;
+    requestAnimationFrame(() => invite.classList.add('ready'));
   }
+  if (motion.matches) showInvite();
+  else addEventListener('hero-typing-complete', showInvite, { once: true });
+
+  function markDived() {
+    diving = false;
+    dived = true;
+    body.classList.remove('is-diving');
+    body.classList.add('has-dived');
+    updateHeader();
+  }
+  function dive() {
+    if (diving || dived) return;
+    diving = true;
+    const from = logo.getBoundingClientRect();
+    body.classList.add('is-diving');
+    updateHeader();
+    const to = homeBrand.getBoundingClientRect();
+    const headerTop = header.getBoundingClientRect().top;
+    const destination = Math.max(0, projects.getBoundingClientRect().top + scrollY - header.offsetHeight);
+    if (motion.matches) {
+      scrollTo({ top: destination, behavior: 'instant' });
+      markDived();
+      return;
+    }
+    const flyingLogo = logo.cloneNode();
+    flyingLogo.className = 'dive-logo';
+    flyingLogo.alt = '';
+    flyingLogo.setAttribute('aria-hidden', 'true');
+    Object.assign(flyingLogo.style, {
+      left: `${from.left}px`, top: `${from.top}px`,
+      width: `${from.width}px`, height: `${from.height}px`
+    });
+    body.append(flyingLogo);
+    const flight = flyingLogo.animate([
+      { transform: 'translate(0,0) scale(1)' },
+      { transform: `translate(${to.left - from.left}px,${to.top - headerTop - from.top}px) scale(${to.width / from.width},${to.height / from.height})` }
+    ], { duration: 1000, easing: 'cubic-bezier(.42,0,.58,1)', fill: 'forwards' });
+    const initialScroll = scrollY;
+    const start = performance.now();
+    function descend(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / 1000));
+      const ease = t * t * (3 - 2 * t);
+      scrollTo({ top: initialScroll + (destination - initialScroll) * ease, behavior: 'instant' });
+      if (t < 1) requestAnimationFrame(descend);
+      else {
+        markDived();
+        flyingLogo.remove();
+        flight.cancel();
+      }
+    }
+    requestAnimationFrame(descend);
+  }
+  function resetOpening() {
+    dived = false;
+    body.classList.remove('has-dived', 'is-diving');
+    updateHeader();
+  }
+  invite.addEventListener('click', dive);
+  document.querySelectorAll('.home-header a[href="#inicio"]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      if (diving) return;
+      scrollTo({ top: 0, behavior: 'instant' });
+      resetOpening();
+    });
+  });
+  addEventListener('wheel', event => {
+    if (diving) { event.preventDefault(); return; }
+    if (!dived && scrollY <= 2 && event.deltaY > 0) {
+      event.preventDefault();
+      dive();
+    }
+  }, { passive: false });
+  addEventListener('touchstart', event => {
+    touchY = !dived && scrollY <= 2 ? event.touches[0].clientY : null;
+  }, { passive: true });
+  addEventListener('touchmove', event => {
+    if (diving) { if (event.cancelable) event.preventDefault(); return; }
+    if (touchY !== null && !dived && touchY - event.touches[0].clientY > 8) {
+      if (event.cancelable) event.preventDefault();
+      touchY = null;
+      dive();
+    }
+  }, { passive: false });
+  addEventListener('touchend', () => { touchY = null; }, { passive: true });
+  addEventListener('keydown', event => {
+    if (!dived && !diving && scrollY <= 2 && ['ArrowDown', 'PageDown', ' '].includes(event.key)
+      && !event.target.closest('button, a, input, textarea, select')) {
+      event.preventDefault();
+      dive();
+    }
+  });
+  addEventListener('scroll', () => {
+    if (diving) return;
+    if (dived && scrollY <= 1) resetOpening();
+    else if (!dived && scrollY > 2) {
+      if (scrollY > heroArt.closest('.hero').offsetHeight * .55) markDived();
+      else dive();
+    }
+  }, { passive: true });
+  if (scrollY > 2) markDived();
 }
 menu?.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
