@@ -157,9 +157,10 @@ body{background:var(--black)}
  .dive-enabled .project-grid,.dive-enabled.has-dived .project-grid{transform:none;opacity:1}
 }
 
-.contact-section{padding:7vh 0 9vh;scroll-margin-top:var(--header);display:grid;grid-template-columns:1fr 1.35fr;gap:6vw;align-items:start}
-.contact-intro p{max-width:32em}
-.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.2rem}
+.contact-section{padding:7vh 0 9vh;scroll-margin-top:var(--header);display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;justify-items:center}
+.contact-intro{text-align:center}
+.contact-intro p{max-width:32em;margin:0 auto}
+.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.2rem;width:min(100%,860px)}
 .contact-field{display:flex;flex-direction:column;gap:.5rem;min-width:0}
 .contact-field-wide{grid-column:1/-1}
 .contact-field label{font-size:16px;font-weight:600;font-variation-settings:"slnt" 0,"wdth" 100,"wght" 600;color:var(--text)}
