@@ -77,8 +77,8 @@ body{background:var(--black)}
 .service-panel .service-list{min-height:5.4em}
 .service-panel .eyebrow{min-height:2.8em}
 .service-panel[aria-hidden="false"]{pointer-events:auto}
-.service-list a{display:inline-block;transform-origin:left center;transition:transform .25s ease}
-@media(hover:hover){.service-list a:hover{transform:scale(1.015)}}
+.service-list a{display:inline-block;transition:opacity .25s ease}
+@media(hover:hover){.service-list a:hover{opacity:.8}}
 .service-list a:focus-visible{outline:1px solid var(--text);outline-offset:4px}
 .service-destinations{padding:8vh 0}
 .service-destination{min-height:35vh;scroll-margin-top:calc(var(--header) + 2rem);padding:2rem 0;border-top:1px solid #4d4d4d}
