@@ -78,7 +78,9 @@ body{background:var(--black)}
 .service-panel .eyebrow{min-height:2.8em}
 .service-panel[aria-hidden="false"]{pointer-events:auto}
 .service-list a{display:inline-block;transition:opacity .25s ease}
-@media(hover:hover){.service-list a:hover{opacity:.8}}
+@media(hover:hover){.service-list a:hover{opacity:.6}}
+.service-list > div{position:relative}
+.service-list > div::before{content:"";position:absolute;left:-.45em;top:.675em;width:.15em;height:.15em;transform:translateY(-50%);background:#4d4d4d;pointer-events:none}
 .service-list a:focus-visible{outline:1px solid var(--text);outline-offset:4px}
 .service-destinations{padding:8vh 0}
 .service-destination{min-height:35vh;scroll-margin-top:calc(var(--header) + 2rem);padding:2rem 0;border-top:1px solid #4d4d4d}
