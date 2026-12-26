@@ -6,8 +6,8 @@
   <meta name="description" content="KORAB Design Studio une design, gestão de marca e mercadologia em Curitiba para criar marcas e produtos tangíveis e verdadeiros.">
   <title>KORAB Design Studio | Design, Marca e Mercado</title>
   <link rel="stylesheet" href="https://use.typekit.net/tgo1ymu.css">
-  <link rel="stylesheet" href="styles.css?v=32">
-  <script src="site.js?v=26" defer></script>
+  <link rel="stylesheet" href="styles.css?v=33">
+  <script src="site.js?v=27" defer></script>
   <noscript><style>.home-header:not(.scrolled){visibility:visible;opacity:1;transform:none;pointer-events:auto;background:#145c63}</style></noscript>
 </head>
 <body class="home-page">
@@ -62,7 +62,7 @@
         </div>
         <div class="service-copy" aria-live="off">
           <div class="service-window" id="service-window"></div>
-          <a class="button" href="contato/">Solicitar orçamento</a>
+          <a class="button" href="#contato">Solicitar orçamento</a>
         </div>
       </div>
     </section>
@@ -74,10 +74,55 @@
       <div class="photo-placeholder" role="img" aria-label="Espaço reservado para foto institucional"></div>
     </section>
     <section class="clients" aria-label="Clientes da KORAB"><div id="client-rows"></div></section>
+    <section class="contact-section inset" id="contato" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <h2 id="contact-title">Entre em contato</h2>
+        <p>Conte sobre seu negócio e o projeto que deseja desenvolver.</p>
+      </div>
+      <form class="contact-form" action="https://formsubmit.co/giesekebreno@gmail.com" method="post">
+        <input type="hidden" name="_subject" value="Novo contato pelo site da KORAB">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="contact-next" value="">
+        <div class="contact-field">
+          <label for="contact-name">Nome <span aria-hidden="true">*</span></label>
+          <input id="contact-name" name="Nome" autocomplete="name" placeholder="Nome e sobrenome" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-phone">Telefone de Contato <span aria-hidden="true">*</span></label>
+          <input id="contact-phone" name="Telefone" type="tel" autocomplete="tel" placeholder="Para ligações ou WhatsApp" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-email">E-mail <span aria-hidden="true">*</span></label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-budget">Orçamento Disponível <span aria-hidden="true">*</span></label>
+          <select id="contact-budget" name="Orçamento disponível" required>
+            <option value="" disabled selected>Selecione uma faixa</option>
+            <option>Entre R$ 3.000 e R$ 5.000</option>
+            <option>Entre R$ 5.001 e R$ 10.000</option>
+            <option>Acima de R$ 10.001</option>
+          </select>
+        </div>
+        <div class="contact-field contact-field-wide">
+          <label for="contact-description">Descrição do Projeto <span class="optional">(opcional)</span></label>
+          <textarea id="contact-description" name="Descrição do projeto" rows="5" placeholder="Um breve resumo da atuação do seu negócio e serviços que necessita"></textarea>
+        </div>
+        <div class="contact-field contact-field-wide">
+          <label for="contact-source">Como nos conheceu? <span class="optional">(opcional)</span></label>
+          <input id="contact-source" name="Como nos conheceu" placeholder="Indicação, BNI, Google, Instagram, Behance, LinkedIn, etc.">
+        </div>
+        <div class="contact-actions contact-field-wide">
+          <p>Ao clicar em enviar, você concorda com nossa <a href="privacidade/">Política de Privacidade</a>.</p>
+          <button class="button" type="submit">Enviar</button>
+          <p class="contact-status" role="status" hidden>Obrigado! Sua mensagem foi encaminhada.</p>
+        </div>
+      </form>
+    </section>
   </main>
   <footer class="footer">
     <div class="footer-brand"><img src="assets/Logo-rodape.svg" alt="KORAB"><strong>KORAB DESIGN STUDIO</strong><p>CNPJ: 40.865.869/0001-13<br>Curitiba, Brasil</p></div>
-    <nav aria-label="Navegação do rodapé"><a href="./">Início</a><a href="portfolio/">Portfólio</a><a href="servicos/">Serviços</a><a href="sobre/">Sobre</a><a href="contato/">Contato</a></nav>
+    <nav aria-label="Navegação do rodapé"><a href="./">Início</a><a href="portfolio/">Portfólio</a><a href="servicos/">Serviços</a><a href="sobre/">Sobre</a><a href="#contato">Contato</a></nav>
     <nav aria-label="Redes sociais"><a target="_blank" rel="noopener noreferrer" href="https://wa.me/5541991940253?text=Ol%C3%A1%21%20Vim%20atrav%C3%A9s%20do%20site%20da%20Korab.">WhatsApp</a><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/korabdesign/">Instagram</a><a target="_blank" rel="noopener noreferrer" href="https://www.behance.net/brenogieseke1">Behance</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/brenogieseke/">LinkedIn</a></nav>
   </footer>
 </body>

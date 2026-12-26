@@ -1,6 +1,19 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
 const header = document.querySelector('.header');
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  const next = contactForm.querySelector('#contact-next');
+  const returnUrl = new URL(location.href);
+  returnUrl.searchParams.set('contato', 'enviado');
+  returnUrl.hash = 'contato';
+  next.value = returnUrl.href;
+  if (new URLSearchParams(location.search).get('contato') === 'enviado') {
+    contactForm.querySelector('.contact-status').hidden = false;
+    returnUrl.searchParams.delete('contato');
+    history.replaceState(null, '', returnUrl);
+  }
+}
 function updateHeader() {
   const homeHeader = header?.classList.contains('home-header');
   const visible = homeHeader
