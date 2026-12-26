@@ -133,7 +133,7 @@ body{background:var(--black)}
 .dive-invite{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);border:0;background:none;color:var(--black);font:inherit;font-weight:400;font-variation-settings:"slnt" 0,"wdth" 100,"wght" 400;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;padding:.6em 1em;opacity:0;transition:opacity .5s ease}
 .dive-invite[hidden]{display:none}
 .dive-invite.ready{opacity:1}
-.dive-enabled.is-diving::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,var(--petrol) 0%,var(--petrol) 33.333%,var(--black) 66.666%,var(--black) 100%);background-size:100% 300%;background-repeat:no-repeat;animation:dive-water 1s cubic-bezier(.42,0,.58,1) both}
+.dive-enabled.is-diving::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,var(--petrol) 0%,var(--petrol) 33.333%,var(--black) 66.666%,var(--black) 100%);background-size:100% 300%;background-repeat:no-repeat;animation:dive-water 1.5s cubic-bezier(.42,0,.58,1) both}
 .dive-enabled.is-diving .hero,.dive-enabled.is-diving .projects{background:transparent;position:relative;z-index:1}
 @keyframes dive-water{from{background-position:center 0%}to{background-position:center 100%}}
 .is-diving .hero-art > img{visibility:hidden}

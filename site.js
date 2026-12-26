@@ -192,6 +192,7 @@ const homeBrand = document.querySelector('.home-header .header-brand img');
 if (heroArt && projects && invite && homeBrand) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const body = document.body;
+  const diveDuration = 1500;
   const logo = heroArt.querySelector('img:not(.logo-ripple)');
   body.classList.add('dive-enabled');
   let diving = false;
@@ -237,11 +238,11 @@ if (heroArt && projects && invite && homeBrand) {
     const flight = flyingLogo.animate([
       { transform: 'translate(0,0) scale(1)' },
       { transform: `translate(${to.left - from.left}px,${to.top - headerTop - from.top}px) scale(${to.width / from.width},${to.height / from.height})` }
-    ], { duration: 1000, easing: 'cubic-bezier(.42,0,.58,1)', fill: 'forwards' });
+    ], { duration: diveDuration, easing: 'cubic-bezier(.42,0,.58,1)', fill: 'forwards' });
     const initialScroll = scrollY;
     const start = performance.now();
     function descend(now) {
-      const t = Math.min(1, Math.max(0, (now - start) / 1000));
+      const t = Math.min(1, Math.max(0, (now - start) / diveDuration));
       const ease = t * t * (3 - 2 * t);
       scrollTo({ top: initialScroll + (destination - initialScroll) * ease, behavior: 'instant' });
       if (t < 1) requestAnimationFrame(descend);
