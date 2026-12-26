@@ -20,6 +20,15 @@ function updateHeader() {
     ? document.body.classList.contains('is-diving') || document.body.classList.contains('has-dived')
     : scrollY > 0;
   header?.classList.toggle('scrolled', visible);
+  if (homeHeader && nav) {
+    const homeLink = nav.querySelector('a[href="#inicio"]');
+    const budgetLink = nav.querySelector('a[href="#contato"]');
+    const contact = document.querySelector('#contato');
+    const atContact = contact && contact.getBoundingClientRect().top <= header.offsetHeight + 24;
+    homeLink?.removeAttribute('aria-current');
+    budgetLink?.removeAttribute('aria-current');
+    (atContact ? budgetLink : homeLink)?.setAttribute('aria-current', atContact ? 'location' : 'page');
+  }
   if (!visible && homeHeader && nav?.classList.contains('open')) {
     nav.classList.remove('open');
     menu?.setAttribute('aria-expanded', 'false');
