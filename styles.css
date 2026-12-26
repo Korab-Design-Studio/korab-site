@@ -29,7 +29,7 @@ p{margin:0 0 1rem}a{color:inherit;text-decoration:none}a:focus-visible,button:fo
 .label-1{left:50%;top:50%;transform:translate(-50%,-50%)}.label-2{left:65%;top:23%}.label-3{left:76%;top:11%}.radar-label.active{color:var(--text)}.radar-label.inactive{visibility:hidden}
 .eyebrow{font-size:15pt;margin-bottom:1.25rem}.service-list{font-size:clamp(22px,3.2vw,42pt);line-height:1.35;min-height:5.4em;font-variation-settings:"wght" 250;position:relative}
 .service-list div:last-child{mask-image:linear-gradient(#000 20%,transparent 100%)}
-.button{display:inline-block;border:1px solid var(--petrol);border-radius:5px;padding:.7em 1.15em;background:transparent;font-size:15pt;transition:background .2s}
+.button{display:inline-block;border:1px solid var(--petrol);border-radius:0;padding:.7em 1.15em;background:transparent;font-size:15pt;font-weight:inherit;font-variation-settings:inherit;transition:background .2s}
 .button:hover{background:var(--petrol)}
 .reviews{padding:2vh 0}.reviews iframe{border:0;display:block;width:100%;height:360px;background:transparent}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;padding:7vh 0}
@@ -99,7 +99,7 @@ body{background:var(--black)}
 .project-grid.awaiting-reveal{transform:translateY(min(220px,28vh));opacity:.25;transition:none}
 .project-link{position:relative;display:block;width:100%;height:100%}
 .project-grid{position:relative}
-.project-link span,.project-cursor-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.35em .65em;border-radius:5px;background:var(--petrol);color:#1a1a1a;font-size:12pt;line-height:1.2;text-transform:uppercase;opacity:0;transition:opacity .25s ease;white-space:nowrap;pointer-events:none}
+.project-link span,.project-cursor-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.35em .65em;border-radius:0;background:var(--petrol);color:#1a1a1a;font-size:12pt;line-height:1.2;text-transform:uppercase;opacity:0;transition:opacity .25s ease;white-space:nowrap;pointer-events:none}
 .project-link:hover span,.project-link:focus-visible span{opacity:1}
 @media(hover:none){.project-link span{opacity:1}}
 .has-project-cursor .project-link span{opacity:0}
@@ -165,12 +165,13 @@ body{background:var(--black)}
 .contact-field-wide{grid-column:1/-1}
 .contact-field label{font-size:16px;font-weight:600;font-variation-settings:"slnt" 0,"wdth" 100,"wght" 600;color:var(--text)}
 .contact-field .optional{font-size: .85em;font-weight:400;font-variation-settings:"wght" 400;color:#aaa}
-.contact-field input,.contact-field select,.contact-field textarea{width:100%;border:1px solid var(--petrol);border-radius:4px;background:transparent;color:var(--text);font:inherit;font-size:16px;font-variation-settings:"slnt" 0,"wdth" 100,"wght" 400;padding:.75em .8em}
+.contact-field input,.contact-field select,.contact-field textarea{width:100%;border:1px solid var(--petrol);border-radius:0;background:transparent;color:var(--text);font:inherit;font-size:16px;font-variation-settings:"slnt" 0,"wdth" 100,"wght" 400;padding:.75em .8em}
 .contact-field input::placeholder,.contact-field textarea::placeholder{color:#999;font-style:italic;opacity:1}
 .contact-field select{color-scheme:dark}
 .contact-field select:invalid{color:#999;font-style:italic}
 .contact-field textarea{resize:vertical;min-height:130px}
 .contact-field :focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.contact-actions{text-align:center}
 .contact-actions p{font-size:15px}
 .contact-actions a,.privacy-copy a{text-decoration:underline;text-underline-offset:3px}
 .contact-actions .button{color:var(--text);cursor:pointer;font-family:inherit}
