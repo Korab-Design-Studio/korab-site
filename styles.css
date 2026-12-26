@@ -141,14 +141,14 @@ body{background:var(--black)}
 .is-diving .header-brand{opacity:0}
 .dive-logo{position:fixed;z-index:30;pointer-events:none;transform-origin:top left;filter:none!important}
 .home-page .projects{background:var(--black);padding-top:4vh}
-.home-page .project-grid{gap:clamp(12px,1.4vw,24px);align-items:start}
-.home-page .project-grid figure:nth-child(even){margin-top:clamp(30px,7vh,96px)}
+.home-page .project-grid{--project-gap:clamp(12px,1.4vw,24px);--project-stagger:clamp(30px,7vh,96px);gap:var(--project-gap);align-items:start;padding-bottom:var(--project-stagger)}
+.home-page .project-grid figure:nth-child(even){transform:translateY(var(--project-stagger))}
 .dive-enabled .project-grid{transform:translateY(28px);opacity:0;transition:transform .75s cubic-bezier(.22,.65,.35,1),opacity .75s ease}
 .dive-enabled.has-dived .project-grid{transform:translateY(0);opacity:1}
 @media(max-width:760px){
  .home-header .header-brand{margin-right:auto;width:76px}
  .home-header nav{width:100%}
- .home-page .project-grid figure:nth-child(even){margin-top:0}
+ .home-page .project-grid{--project-stagger:0px}
  .dive-invite{bottom:4vh}
 }
 @media(prefers-reduced-motion:reduce){
