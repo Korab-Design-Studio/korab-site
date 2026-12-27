@@ -120,7 +120,11 @@ body{background:var(--black)}
  .line-three{left:43%}
  .header nav{background:var(--petrol)}
  .service-window{margin-bottom:1.6rem}
- .radar{width:min(75vw,30svh)}
+ .radar{width:min(92vw,44svh)}
+ .service-copy{width:100%;text-align:center}
+ .service-list > div::before{display:none}
+ .service-list a{position:relative}
+ .service-list a::before{content:"";position:absolute;left:-.45em;top:50%;width:.15em;height:.15em;transform:translateY(-50%);background:#4d4d4d;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){
  .project-grid,.project-grid.awaiting-reveal{transform:none!important;opacity:1!important}
