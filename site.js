@@ -450,15 +450,6 @@ if (section) {
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   motion.addEventListener('change', schedule);
-  let idleTimer;
-  function resetRadarIdle() {
-    section.classList.remove('radar-idle');
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => section.classList.add('radar-idle'), 500);
-  }
-  ['scroll', 'pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(event =>
-    addEventListener(event, resetRadarIdle, { passive: true }));
-  resetRadarIdle();
   update();
 }
 
