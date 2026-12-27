@@ -119,6 +119,7 @@ body{background:var(--black)}
  .reviews iframe{height:650px}
  .line-three{left:43%}
  .header nav{background:var(--petrol)}
+ .service-stage{grid-template-rows:max-content max-content;row-gap:clamp(24px,4svh,48px);align-content:center}
  .service-window{margin-bottom:1.6rem}
  .radar{width:min(92vw,44svh)}
  .service-copy{width:100%;text-align:center}
