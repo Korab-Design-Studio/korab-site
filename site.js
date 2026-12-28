@@ -473,3 +473,41 @@ if (rows) {
     rows.append(wrapper);
   }
 }
+
+/* Play each preview only while its project is hovered or keyboard-focused. */
+const previewMotion = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.project-link').forEach(link => {
+  const video = link.querySelector('.project-video');
+  if (!video) return;
+  let hovered = false;
+  let focused = false;
+  const stop = () => {
+    link.classList.remove('is-playing');
+    video.pause();
+    if (video.readyState > 0) video.currentTime = 0;
+  };
+  const sync = () => {
+    if (previewMotion.matches || document.hidden || !(hovered || focused)) {
+      stop();
+      return;
+    }
+    video.muted = true;
+    const play = video.play();
+    if (play) play.catch(() => link.classList.remove('is-playing'));
+  };
+  video.addEventListener('playing', () => {
+    if (!previewMotion.matches && !document.hidden && (hovered || focused)) {
+      link.classList.add('is-playing');
+    } else stop();
+  });
+  link.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovered = true;
+    sync();
+  });
+  link.addEventListener('pointerleave', () => { hovered = false; sync(); });
+  link.addEventListener('focus', () => { focused = link.matches(':focus-visible'); sync(); });
+  link.addEventListener('blur', () => { focused = false; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  previewMotion.addEventListener('change', sync);
+});

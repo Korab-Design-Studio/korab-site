@@ -20,7 +20,7 @@ p{margin:0 0 1rem}a{color:inherit;text-decoration:none}a:focus-visible,button:fo
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-grid figure{margin:0;overflow:hidden;aspect-ratio:4/3;background:#292929}
 .project-grid img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
-@media(hover:hover){.project-grid figure:hover img{transform:scale(1.035)}}
+
 .services{height:400vh;position:relative;background:var(--black)}
 .service-stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:4vh var(--pad);overflow:hidden}
 .radar{position:relative;aspect-ratio:1;width:min(100%,75vh);margin:auto;--active:1}
@@ -190,3 +190,16 @@ body{background:var(--black)}
 @media(max-width:520px){
  .contact-form{grid-template-columns:1fr}
 }
+
+/* Video previews on the homepage */
+.project-grid .project-link img { transition: none; transform: none; }
+.project-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.project-link.is-playing .project-video { opacity: 1; }
