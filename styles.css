@@ -203,3 +203,6 @@ body{background:var(--black)}
   pointer-events: none;
 }
 .project-link.is-playing .project-video { opacity: 1; }
+
+/* Imagem institucional da homepage em proporção original. */
+.home-page .about-image{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
