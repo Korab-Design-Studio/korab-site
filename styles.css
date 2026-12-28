@@ -246,3 +246,19 @@ body{background:var(--black)}
   .studio-rail-group img:nth-child(2){top:39%}
   .studio-rail-group img:nth-child(3){top:70%}
 }
+
+/* Esteira única e texto alinhado à esquerda em telas pequenas */
+.studio-rail--mobile{display:none}
+@media(max-width:700px){
+  .home-page .studio-about{--logo-size:clamp(36px,14vw,90px)}
+  .studio-about-copy{width:64%;margin-left:6%;justify-self:start;text-align:left}
+  .studio-about-copy h2{font-size:clamp(1.35rem,6.3vw,2.7rem)}
+  .studio-about-copy p{margin-left:0;margin-right:0}
+  .studio-rail--left,.studio-rail--right{display:none}
+  .studio-rail--mobile{display:block;right:2%;left:auto;width:25%}
+  .studio-rail--mobile .studio-rail-group{height:calc(var(--logo-size) * 19)}
+  .studio-rail--mobile .studio-rail-track{animation-duration:142.5s;animation-delay:-38s}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+  .studio-rail--mobile .studio-rail-group{height:100%}
+}
