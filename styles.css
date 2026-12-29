@@ -271,3 +271,18 @@ body{background:var(--black)}
 @media(hover:none) and (pointer:coarse){
  .project-link.is-playing span{opacity:1}
 }
+
+/* Links de serviços e prévias em telas de toque */
+.service-list a{display:block;position:relative;padding-right:1.8em}
+.service-list a::after{
+ content:"";position:absolute;right:.2em;top:50%;transform:translateY(-50%);
+ width:.75em;height:.75em;background:currentColor;opacity:0;transition:opacity .2s;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.7' d='M13 4h7v7M20 4l-10 10M10 6H5v14h14v-6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.7' d='M13 4h7v7M20 4l-10 10M10 6H5v14h14v-6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media(hover:hover){.service-list a:hover{opacity:1}.service-list a:hover::after{opacity:1}}
+.service-list a:focus-visible::after{opacity:1}
+@media(max-width:760px),(hover:none){
+ .home-page .project-link span{display:none!important}
+ .project-cursor-label{display:none!important}
+}

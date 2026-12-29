@@ -341,7 +341,7 @@ nav?.addEventListener('click', event => {
 
 const stages = [
   { name: 'Design', intro: 'Para expressar visualmente', services: ['Identidade visual', 'Design embalagens', 'Fontes sob medida', 'Redesign marcas'] },
-  { name: 'Marca', intro: 'Para construir significado e posicionamento', services: ['Branding', 'Pesquisa qualitativa', 'Identidade verbal', 'Naming'] },
+  { name: 'Marca', intro: 'Para construir significado e posicionamento', services: ['Consultoria de branding', 'Diagnóstico de marca', 'Identidade verbal', 'Naming'] },
   { name: 'Mercado', intro: 'Para compreender e orientar negócios', services: ['Plano de marketing', 'Segmentação de mercado', 'Pesquisa concorrentes', 'Portfólio de produtos'] }
 ];
 const section = document.querySelector('.services');
