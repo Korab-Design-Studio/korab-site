@@ -474,40 +474,63 @@ if (rows) {
   }
 }
 
-/* Play each preview only while its project is hovered or keyboard-focused. */
+/* Video previews for mouse, keyboard and touch scrolling. */
 const previewMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touchPreview = matchMedia('(hover: none) and (pointer: coarse)');
+const previews = [];
 document.querySelectorAll('.project-link').forEach(link => {
   const video = link.querySelector('.project-video');
   if (!video) return;
-  let hovered = false;
-  let focused = false;
+  let hovered = false, focused = false, inTouchView = false;
   const stop = () => {
     link.classList.remove('is-playing');
     video.pause();
     if (video.readyState > 0) video.currentTime = 0;
   };
   const sync = () => {
-    if (previewMotion.matches || document.hidden || !(hovered || focused)) {
-      stop();
-      return;
-    }
+    const active = hovered || focused || (touchPreview.matches && inTouchView);
+    if (previewMotion.matches || document.hidden || !active) { stop(); return; }
     video.muted = true;
     const play = video.play();
     if (play) play.catch(() => link.classList.remove('is-playing'));
   };
   video.addEventListener('playing', () => {
-    if (!previewMotion.matches && !document.hidden && (hovered || focused)) {
-      link.classList.add('is-playing');
-    } else stop();
+    if (!previewMotion.matches && !document.hidden && (hovered || focused || (touchPreview.matches && inTouchView))) link.classList.add('is-playing');
+    else stop();
   });
   link.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
-    hovered = true;
-    sync();
+    if (event.pointerType === 'mouse') { hovered = true; sync(); }
   });
   link.addEventListener('pointerleave', () => { hovered = false; sync(); });
   link.addEventListener('focus', () => { focused = link.matches(':focus-visible'); sync(); });
   link.addEventListener('blur', () => { focused = false; sync(); });
   document.addEventListener('visibilitychange', sync);
   previewMotion.addEventListener('change', sync);
+  previews.push({link, setTouch(active) {
+    if (inTouchView !== active) { inTouchView = active; sync(); }
+  }});
 });
+let previewFrame = 0;
+function updateTouchPreview() {
+  previewFrame = 0;
+  const center = innerHeight / 2;
+  let best = null, distance = Infinity;
+  if (touchPreview.matches && !previewMotion.matches && !document.hidden) {
+    previews.forEach(item => {
+      const r = item.link.getBoundingClientRect();
+      const visible = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+      const d = Math.abs((r.top + r.bottom) / 2 - center);
+      if (visible >= r.height * .45 && d < distance) { best = item; distance = d; }
+    });
+  }
+  previews.forEach(item => item.setTouch(item === best));
+}
+function scheduleTouchPreview() {
+  if (!previewFrame) previewFrame = requestAnimationFrame(updateTouchPreview);
+}
+addEventListener('scroll', scheduleTouchPreview, {passive:true});
+addEventListener('resize', scheduleTouchPreview);
+touchPreview.addEventListener('change', scheduleTouchPreview);
+previewMotion.addEventListener('change', scheduleTouchPreview);
+document.addEventListener('visibilitychange', scheduleTouchPreview);
+scheduleTouchPreview();
